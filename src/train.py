@@ -4,7 +4,8 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.datasets import load_iris
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay , precision_recall_fscore_support , accuracy_score
-import seaborn as sns
+from joblib import dump
+
 parser = argparse.ArgumentParser(description='Train a model with specified test size and random state.')
 parser.add_argument('--test-size', type=float, default=0.3, help='Proportion of the dataset to include in the test split.')
 parser.add_argument('--random-state', type=int, default=42, help='Random seed for reproducibility.')
@@ -36,6 +37,8 @@ disp.plot(cmap='Blues')
 plt.title('Confusion Matrix')
 plt.savefig('outputs/confusion_matrix.png')
 plt.close()
+
+dump(model, 'outputs/my_model.joblib')
 
 from sklearn.svm import SVC
 model2 = SVC()
